@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Chancla Missile: Neon Alley | Playable 3D Web Game</title>
+    <script type="module" crossorigin src="./assets/index-D1uJoi8t.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-IyTwpjZq.css">
+  </head>
+  <body>
+    <div id="stage-shell" class="ratio-16x9">
+      <div id="viewport">
+        <canvas id="game-canvas"></canvas>
+
+        <!-- Radial anime speed lines overlay -->
+        <canvas id="fx-canvas"></canvas>
+
+        <!-- Comic SMACK! burst overlay -->
+        <div id="smack-overlay" class="hidden" aria-hidden="true">
+          <div class="smack-burst">
+            <svg viewBox="0 0 420 260" class="smack-svg">
+              <polygon
+                points="210,8 242,68 318,22 296,92 398,74 334,132 410,182 320,180 344,248 258,202 214,254 176,198 86,246 116,178 16,184 94,130 28,70 128,90 108,20 182,68"
+                fill="#00e5ff"
+                stroke="#111118"
+                stroke-width="10"
+                stroke-linejoin="round"
+              />
+              <polygon
+                points="210,30 236,78 296,46 280,102 362,92 312,134 374,172 302,170 318,224 248,186 212,230 182,184 110,222 132,168 54,172 114,132 64,88 144,100 128,44 188,78"
+                fill="#ffe600"
+                stroke="#111118"
+                stroke-width="6"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <div class="smack-text">SMACK!</div>
+          </div>
+        </div>
+
+        <!-- Floating combo popups container -->
+        <div id="combo-layer"></div>
+
+        <!-- In-game minimal HUD -->
+        <div id="hud">
+          <div class="hud-top">
+            <div class="score-pill">
+              <span class="label">SCORE</span>
+              <span id="score-val">0</span>
+              <span id="combo-badge" class="combo-badge hidden">x1</span>
+            </div>
+            <div class="distance-pill">
+              <span class="label">TARGET</span>
+              <span id="dist-val">116m</span>
+            </div>
+          </div>
+
+          <div id="steer-hint" class="steer-hint hidden">
+            Move Mouse or press WASD / Arrows to steer the flip-flop!
+          </div>
+        </div>
+
+        <!-- Loading / Title overlay -->
+        <div id="title-overlay">
+          <div class="title-card">
+            <div class="tag-pill">PLAYABLE 3D WEB GAME · MESHY AI</div>
+            <h1>CHANCLA MISSILE<span class="sub">NEON ALLEY EDITION</span></h1>
+            <p class="desc">
+              Steer Mom's heat-seeking flip-flop through a dark neon alley, shatter glass for combo multipliers, and land a slow-motion soft-ragdoll K.O.!
+            </p>
+            <div id="loading-bar-wrap">
+              <div id="loading-bar-fill"></div>
+              <span id="loading-text">Loading 3D assets...</span>
+            </div>
+            <div id="start-buttons" class="btn-row hidden">
+              <button id="btn-play" class="btn primary">▶ PLAY NOW (Manual)</button>
+              <button id="btn-demo" class="btn secondary">WATCH AUTO-DEMO</button>
+            </div>
+            <div class="controls-note">
+              Mouse / WASD / Arrow Keys to steer · <b>R</b> Restart · <b>H</b> Clean View
+            </div>
+          </div>
+        </div>
+
+        <!-- Result overlay -->
+        <div id="result-overlay" class="hidden">
+          <div class="result-card">
+            <div class="result-kicker">DIRECT HIT · BULLSEYE</div>
+            <h2>K.O. SMACK!</h2>
+            <div class="result-stats">
+              <div><span>SCORE</span><strong id="res-score">0</strong></div>
+              <div><span>MAX COMBO</span><strong id="res-combo">x1</strong></div>
+              <div><span>RANK</span><strong id="res-rank">S+</strong></div>
+            </div>
+            <div class="btn-row">
+              <button id="btn-replay" class="btn primary">PLAY AGAIN (R)</button>
+              <button id="btn-replay-demo" class="btn secondary">WATCH AUTO-DEMO</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Director toolbar (hidden when pressing H) -->
+        <div id="director-bar">
+          <button id="btn-ratio" title="Toggle 16:9 / 9:16 aspect ratio">16:9 Wide</button>
+          <button id="btn-mode" title="Toggle Manual / Auto-Demo">Mode: Manual</button>
+          <button id="btn-clean" title="Press H to toggle Clean View">Clean View (H)</button>
+          <button id="btn-audio" title="Toggle Sound FX">Audio: ON</button>
+          <button id="btn-record" title="Record 60fps WebM clip">Record Clip</button>
+        </div>
+      </div>
+    </div>
+
+  </body>
+</html>
